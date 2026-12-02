@@ -12,7 +12,7 @@
         content="Embedded systems, IoT, and full-stack engineer. Check out my projects and experience." />
     <meta property="og:type" content="website" />
     <meta property="og:image"
-        content="https://media.licdn.com/dms/image/v2/D4E03AQGnyvetUV8zIw/profile-displayphoto-crop_800_800/B4EZfl1GECHYAI-/0/1751907590991?e=1781740800&v=beta&t=lGgQ3fvaRRozPGLb3k-yyNHVgKqZoUach367juuqsVo" />
+        content="https://samimnif.github.io/assets/profile.jpg" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Sami Mnif — Software Engineer" />
     <meta name="twitter:description" content="Embedded systems, IoT, and full-stack engineer." />
@@ -272,6 +272,8 @@
 
         /* Available badge */
         .avail-badge {
+            width: fit-content;
+            align-self: flex-start;
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
@@ -445,11 +447,72 @@
             animation: fadeUp 0.6s 0.1s ease forwards;
         }
 
-        .profile-ring img {
+        .profile-ring {
+            position: relative;
+        }
+
+        .profile-ring img,
+        .profile-fallback {
             width: 100%;
             height: 100%;
             border-radius: 50%;
             object-fit: cover;
+        }
+
+        .profile-ring img {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-fallback {
+            position: absolute;
+            inset: 3px;
+            width: auto;
+            height: auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--bg);
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .card-year {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.65rem;
+            color: var(--muted);
+            letter-spacing: 0.08em;
+        }
+
+        .card-new {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--bg);
+            background: var(--accent);
+            padding: 0.1rem 0.4rem;
+            border-radius: 2px;
+        }
+
+        .site-footer {
+            text-align: center;
+            padding: 2.5rem 1.5rem 3rem;
+            font-family: 'Space Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
         }
 
         /* ── TIMELINE ── */
@@ -1227,7 +1290,7 @@
             <li><a href="#about" data-section="about">About</a></li>
             <li><a href="#education" data-section="education">Education</a></li>
             <li><a href="#experience" data-section="experience">Experience</a></li>
-            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#certifications" data-section="certifications">Certifications</a></li>
             <li><a href="#skills" data-section="skills">Skills</a></li>
             <li><a href="#projects" data-section="projects">Projects</a></li>
             <li><a href="#contact" data-section="contact">Contact</a></li>
@@ -1253,7 +1316,7 @@
 
         <!-- HERO -->
         <section id="about">
-            <div class="profile-ring"><img id="profile-pic" src="" alt="Sami Mnif" /></div>
+            <div class="profile-ring"><img id="profile-pic" alt="Sami Mnif" /><div class="profile-fallback" aria-hidden="true">SM</div></div>
             <div class="hero-eyebrow">Software Engineer · Embedded Systems · IoT</div>
             <h1 class="hero-name">Sami<br><span class="line2">Mnif.</span></h1>
             <p class="hero-desc" id="bio"></p>
@@ -1383,12 +1446,16 @@
 
     </main>
 
+    <footer class="site-footer">
+        © <span id="footer-year"></span> Sami Mnif · Built with plain HTML, CSS &amp; JS · <a href="https://github.com/Samimnif/samimnif.github.io" target="_blank" style="color:inherit;">Source ↗</a>
+    </footer>
+
     <script>
         /* ─── DATA ─── */
         const data = {
-            profilePicture: "https://media.licdn.com/dms/image/v2/D4E03AQGnyvetUV8zIw/profile-displayphoto-crop_800_800/B4EZfl1GECHYAI-/0/1751907590991?e=1781740800&v=beta&t=lGgQ3fvaRRozPGLb3k-yyNHVgKqZoUach367juuqsVo",
+            profilePicture: "assets/profile.jpg",
             about: "M.Sc. student in Embedded Systems at Uppsala University and B.Eng. graduate from Carleton University. I specialize in firmware, IoT systems, and full-stack development — bridging hardware and software from ESP32 drivers to web interfaces. CO-OP Student of the Year nominee with industry experience at the CRA and Carleton.",
-            availability: "Available for entry or internships · Fall 2026",
+            availability: "Open to new opportunities · 2027",
             email: "samimnif@icloud.com",
             socials: [
                 { name: "GitHub", link: "https://github.com/Samimnif", icon: "github" },
@@ -1443,95 +1510,144 @@
                 },
             ],
             skills: {
-                "Languages": ["Python", "C", "C++", "Java", "Go", "JavaScript", "TypeScript", "SQL"],
-                "Embedded & IoT": ["ESP32", "Raspberry Pi", "Arduino", "STM32", "Zephyr RTOS", "MicroPython", "FreeRTOS"],
-                "Frameworks": ["Flask", "Angular", "Node.js", "Spring Boot"],
+                "Languages": ["Python", "C", "C++", "Java", "Go", "JavaScript", "TypeScript", "SQL", "MATLAB"],
+                "Embedded & IoT": ["ESP32 / ESP-IDF", "Raspberry Pi & Pico", "Arduino", "STM32", "MSP430", "Zephyr RTOS", "FreeRTOS", "QNX Neutrino", "MicroPython", "I2C / SPI / UART"],
+                "Frameworks": ["Flask", "Angular", "Node.js", "Spring Boot", "Astro"],
                 "DevOps & Cloud": ["Jenkins", "Docker", "Kubernetes", "AWS", "Azure", "Git", "Linux", "SonarQube"],
-                "Other": ["Agile / Scrum", "Certified Scrum Master", "CI/CD", "Gerrit", "Jira"]
+                "Other": ["Agile / Scrum", "Certified Scrum Master", "CI/CD", "GitHub Actions", "Gerrit", "Jira"],
+                "Spoken Languages": ["English", "French", "Arabic", "Latvian", "Russian"]
             },
+            /* Sorted newest first. `isNew: true` shows a "New" badge on the card. */
             projects: [
-                { name: "Smart Greenhouse (GardenPi)",
-                    description: "IoT-based automated greenhouse that monitors temperature, humidity, and soil moisture using a Raspberry Pi to optimize plant growth with automated actuator controls.",
-                    link: "https://github.com/Samimnif/GardenPi",
-                    image: "https://github.com/Samimnif/GardenPi/raw/main/readme_imgs/IMG_9692.HEIC",
-                    tags: ["IoT", "Raspberry Pi", "Embedded", "Python"] },
-                { name: "Smart Bird Feeder",
-                    description: "AI-powered bird feeder that uses computer vision to detect and log bird activity, capturing images and uploading them to a self-hosted web server.",
-                    link: "https://github.com/Samimnif/smart-bird-feeder",
-                    image: "https://github.com/Samimnif/smart-bird-feeder/raw/main/zreadme/Screenshot%202024-10-20%20001534.png",
-                    tags: ["IoT", "Computer Vision", "Web", "Raspberry Pi"] },
+                { name: "Menif Family Heritage Site",
+                    year: 2026, isNew: true,
+                    description: "Modern rebuild of a legacy multi-page family heritage website with Astro. The original pages are archived and migrated into a static, multilingual site with a translation-consistency check and automatic GitHub Actions deployment.",
+                    link: "https://github.com/Samimnif/menif-site",
+                    image: null,
+                    tags: ["Web", "Astro", "CI/CD"] },
+                { name: "E-Paper Home Dashboard",
+                    year: 2026, isNew: true,
+                    description: "Raspberry Pi Zero 2 W driving a 7.3\" 7-colour e-ink panel: garbage-collection days, live OC Transpo bus arrivals and a rotating photo frame. One Python process runs a Flask web UI, background updaters and the display loop, with atomic, file-locked data storage.",
+                    link: "https://github.com/Samimnif/epaper-dashboard",
+                    image: "https://github.com/Samimnif/epaper-dashboard/raw/main/img_doc/IMG_5402.jpeg",
+                    tags: ["Raspberry Pi", "Embedded", "Python", "Flask", "IoT"] },
                 { name: "Wireless Sign",
-                    description: "ESP32-based WiFi LED matrix display with OTA firmware updates, remote message management, clock sync, animations, emoji support, and multi-device control via MAX7219.",
+                    year: 2026, isNew: true,
+                    description: "ESP32 WiFi LED-matrix display (MAX7219) with a captive-portal setup, OTA firmware updates, NTP clock, emoji and animations, piezo notifications, and a Flask web dashboard to manage a fleet of signs.",
                     link: "https://github.com/Samimnif/Wireless-Sign",
                     image: "https://github.com/Samimnif/Portfolio-Personal-Projects/raw/main/Office%20Sign%20MicroPython/V3/imgs/IMG_5298.jpeg",
-                    tags: ["Embedded", "IoT", "ESP32", "C++"] },
+                    tags: ["Embedded", "IoT", "ESP32", "C"] },
+                { name: "Upp-Lock — Anti-Theft Bike System",
+                    year: 2026, isNew: true,
+                    description: "Smart bicycle alarm on Raspberry Pi Pico boards running Zephyr RTOS. A sensor node (MPU6050, LTR303 light, Hall sensor) streams data over UART to a base node with a GC9A01 round LCD, arm/disarm button and alarm. Uses custom Zephyr sensor drivers.",
+                    link: "https://github.com/Samimnif/Upp-Lock",
+                    image: null,
+                    tags: ["Embedded", "RTOS", "C", "IoT"] },
+                { name: "MPU6050 Zephyr Driver",
+                    year: 2026, isNew: true,
+                    description: "Custom Zephyr RTOS sensor driver for the MPU6050 accelerometer/gyroscope over I2C, targeting the Raspberry Pi Pico 2 (RP2350). Exposes acceleration, gyro and temperature through the Zephyr Sensor API.",
+                    link: "https://github.com/Samimnif/MPU6050_driver_zyph",
+                    image: null,
+                    tags: ["Embedded", "RTOS", "C", "Drivers"] },
+                { name: "HRI Furhat Robot",
+                    year: 2026,
+                    description: "Human-robot interaction project on the Furhat social robot platform, using OpenAI models for natural-language dialogue and social interaction research.",
+                    link: "https://github.com/Samimnif/HRI_Furhat",
+                    image: null,
+                    tags: ["AI", "Python", "Robotics"] },
                 { name: "FR24 Feeder Redesign",
+                    year: 2026,
                     description: "A modernized web interface for FlightRadar24 ADS-B data sharing, improving real-time aircraft tracking UX on a Raspberry Pi feeder station.",
                     link: "https://github.com/Samimnif/FR24-Feeder-Redesign",
                     image: "https://github.com/Samimnif/FR24-Feeder-Redesign/raw/main/_README_imgs/main_demo2.png",
                     tags: ["Web", "UI/UX", "Raspberry Pi", "JavaScript"] },
-                { name: "E-Paper Home Dashboard",
-                    description: "Raspberry Pi Zero 2W-powered 7.3\" 7-color e-ink display showing daily info: garbage collection days, bus arrivals, and weather highlights.",
-                    link: "https://github.com/Samimnif/epaper-dashboard",
+                { name: "Chess Game",
+                    year: 2025,
+                    description: "Java chess game with a Swing GUI, implementing standard chess rules including castling, en passant, and pawn promotion.",
+                    link: "https://github.com/Samimnif/Chess-Game",
                     image: null,
-                    tags: ["Raspberry Pi", "Embedded", "Python", "IoT"] },
-                { name: "Upp-Lock — Anti-Theft Bike System",
-                    description: "Smart bicycle anti-theft system using Raspberry Pi Pico + Zephyr RTOS. Sensor node monitors MPU6050 accelerometer, ambient light, and Hall effect sensors; base node triggers alarms on theft detection.",
-                    link: "https://github.com/Samimnif/Upp-Lock",
+                    tags: ["Java", "Game"] },
+                { name: "Advent of Code in C",
+                    year: 2025,
+                    description: "Advent of Code puzzle solutions written in plain C, with write-ups for each day's approach.",
+                    link: "https://github.com/Samimnif/AdventOfCode",
                     image: null,
-                    tags: ["Embedded", "RTOS", "C", "IoT"] },
-                { name: "Inventory Manager",
-                    description: "Flask-based web server for inventory tracking with shopping lists, loan tracking, order management, and item cataloguing with a clean web UI.",
-                    link: "https://github.com/Samimnif/inventory-manager",
+                    tags: ["C", "Algorithms"] },
+                { name: "Capstone Project Management System",
+                    year: 2025,
+                    description: "Team web app for managing 4th-year capstone projects, built with Java Spring Boot, REST APIs and AJAX, and deployed on Azure.",
+                    link: "https://github.com/jalalmourad/SYSC4806_Group20",
                     image: null,
-                    tags: ["Web", "Python", "Flask", "Database"] },
-                { name: "Finance Centre",
-                    description: "Full-featured personal finance hub with tools, calculators, tips, and advice to help users manage their financial journey.",
-                    link: "https://github.com/Samimnif/Finance-Centre",
-                    image: null,
-                    tags: ["Web", "JavaScript"] },
-                { name: "Weather App",
-                    description: "Angular application using the OpenWeather API to display current conditions and a 5-day forecast for any city worldwide.",
-                    link: "https://github.com/Samimnif/weather-app",
-                    image: null,
-                    tags: ["Web", "Angular", "TypeScript"] },
-                { name: "HRI Furhat Robot",
-                    description: "Human-robot interaction project using the Furhat social robot platform with OpenAI integration for natural language dialogue and social interaction research.",
-                    link: "https://github.com/Samimnif/HRI_Furhat",
-                    image: null,
-                    tags: ["AI", "Python", "Robotics"] },
+                    tags: ["Java", "Spring Boot", "Web", "Cloud"] },
+                { name: "Smart Bird Feeder",
+                    year: 2024,
+                    description: "AI-powered bird feeder that uses computer vision to detect and log bird activity, capturing images and uploading them to a self-hosted web server.",
+                    link: "https://github.com/Samimnif/smart-bird-feeder",
+                    image: "https://github.com/Samimnif/smart-bird-feeder/raw/main/zreadme/Screenshot%202024-10-20%20001534.png",
+                    tags: ["IoT", "Computer Vision", "Web", "Raspberry Pi"] },
                 { name: "justInvest Secure Banking",
-                    description: "Secure banking system implementing SHA-256 hashing and role-based access control (RBAC) for authentication and authorization.",
+                    year: 2024,
+                    description: "Secure banking system with salted SHA-256 password hashing and role-based access control (RBAC) for authentication and authorization.",
                     link: "https://github.com/Samimnif/SYSC4810-justInvest",
-                    image: "https://avatars.githubusercontent.com/u/66852892?s=200&v=4",
-                    tags: ["Security", "Cryptography", "Spring Boot", "Java"] },
+                    image: null,
+                    tags: ["Security", "Cryptography", "Python"] },
+                { name: "Health & Fitness Club",
+                    year: 2024,
+                    description: "Management system for fitness clubs (members, trainers, class booking and admin tools) built with Flask and a PostgreSQL database.",
+                    link: "https://github.com/Samimnif/COMP3005-Health-Fitness-Club",
+                    image: "https://img.youtube.com/vi/quCgDmJowH4/0.jpg",
+                    tags: ["Python", "Flask", "Database", "Web"] },
                 { name: "Elevator Simulator",
+                    year: 2024,
                     description: "Java multi-threaded elevator simulation with real-time floor request scheduling, optimizing dispatch efficiency across multiple elevator cars.",
                     link: "https://github.com/Samimnif/SYSC3303-Elevator-Sim",
                     image: null,
                     tags: ["Java", "Multithreading", "Simulation"] },
-                { name: "Chess Game",
-                    description: "Java chess game with a full Swing GUI, implementing all standard chess rules including castling, en passant, and pawn promotion.",
-                    link: "https://github.com/Samimnif/Chess-Game",
-                    image: null,
-                    tags: ["Java", "Simulation"] },
-                { name: "Health & Fitness Club",
-                    description: "Full-stack management system for fitness clubs: member registration, trainer scheduling, class booking, and admin controls backed by PostgreSQL.",
-                    link: "https://github.com/Samimnif/COMP3005-Health-Fitness-Club",
-                    image: "https://camo.githubusercontent.com/bba93099ec060d3dbfa8d7a8c291a902d26291f8a6e8e9e86d04832000e1edad/68747470733a2f2f696d672e796f75747562652e636f6d2f76692f71754367446d4a6f7748342f302e6a7067",
-                    tags: ["Java", "Database", "Web"] },
                 { name: "Kernel Simulator",
-                    description: "Dynamic OS scheduler implementing FCFS, SJF, and Round Robin algorithms for a simulated kernel environment.",
+                    year: 2023,
+                    description: "OS scheduler in C implementing FCFS, SJF, and Round Robin algorithms for a simulated kernel environment.",
                     link: "https://github.com/Samimnif/SYSC4001-Kernel-Sim",
                     image: null,
                     tags: ["C", "Simulation", "Multithreading"] },
+                { name: "Smart Greenhouse (GardenPi)",
+                    year: 2023,
+                    description: "Automatic garden watering system on a Raspberry Pi Zero with temperature, humidity and soil-moisture sensors, camera, motion detection, e-paper screen and solar power.",
+                    link: "https://github.com/Samimnif/GardenPi",
+                    image: "https://github.com/Samimnif/GardenPi/raw/main/readme_imgs/IMG_9548.JPG",
+                    tags: ["IoT", "Raspberry Pi", "Embedded", "Python"] },
+                { name: "Inventory Manager",
+                    year: 2023,
+                    description: "Flask-based web server for inventory tracking with shopping lists, loan tracking, order management, and item cataloguing.",
+                    link: "https://github.com/Samimnif/inventory-manager",
+                    image: null,
+                    tags: ["Web", "Python", "Flask", "Database"] },
+                { name: "Weather App",
+                    year: 2023,
+                    description: "Angular application using the OpenWeather API to display current conditions and a 5-day forecast for any city.",
+                    link: "https://github.com/Samimnif/weather-app",
+                    image: null,
+                    tags: ["Web", "Angular", "TypeScript"] },
                 { name: "Machine Learning Projects",
-                    description: "Repository of ML experiments covering supervised/unsupervised learning, neural networks, and AutoML applied to medical and real-world datasets.",
+                    year: 2023,
+                    description: "ML experiments covering supervised/unsupervised learning, neural networks, and AutoML applied to medical and real-world datasets.",
                     link: "https://github.com/Samimnif/Machine-Learning",
                     image: "https://github.com/Samimnif/Machine-Learning/raw/master/ML%20Final%20Project/static/images/cardio_pairplot.png",
                     tags: ["Machine Learning", "Python", "Data Science"] },
+                { name: "Scrabble with AI Mode",
+                    year: 2022,
+                    description: "Team-built Java Scrabble game with a GUI for two players following traditional rules, plus an AI mode to play against the computer and a text-based version.",
+                    link: "https://github.com/Samimnif/SYSC3110-Scrabble",
+                    image: null,
+                    tags: ["Java", "Game", "AI"] },
+                { name: "Finance Centre",
+                    year: 2022,
+                    description: "Personal finance hub with tools, calculators, tips, and advice to help users manage their finances.",
+                    link: "https://github.com/Samimnif/Finance-Centre",
+                    image: null,
+                    tags: ["Web", "JavaScript"] },
                 { name: "Portfolio Personal Projects",
-                    description: "Collection of personal hardware and software projects including various office sign iterations, embedded experiments, and prototype builds.",
+                    year: 2021,
+                    description: "Collection of personal hardware and software projects: office sign iterations in MicroPython, GardenPi 1.0, a Discord bot and other prototypes.",
                     link: "https://github.com/Samimnif/Portfolio-Personal-Projects",
                     image: null,
                     tags: ["Embedded", "IoT", "MicroPython"] }
@@ -1563,7 +1679,13 @@
                 "C": { bg: "rgba(85,85,85,0.15)", text: "#aaaaaa" },
                 "ESP32": { bg: "rgba(0,180,120,0.1)", text: "#00c89a" },
                 "RTOS": { bg: "rgba(180,100,0,0.12)", text: "#e08840" },
-                "Robotics": { bg: "rgba(100,149,237,0.12)", text: "#7da9e8" }
+                "Robotics": { bg: "rgba(100,149,237,0.12)", text: "#7da9e8" },
+                "Drivers": { bg: "rgba(0,229,195,0.1)", text: "#00e5c3" },
+                "Astro": { bg: "rgba(255,93,1,0.12)", text: "#ff8a3d" },
+                "CI/CD": { bg: "rgba(123,92,255,0.12)", text: "#a48cff" },
+                "Cloud": { bg: "rgba(0,120,212,0.12)", text: "#5aa9f0" },
+                "Game": { bg: "rgba(218,165,32,0.12)", text: "#e0b040" },
+                "Algorithms": { bg: "rgba(46,139,87,0.12)", text: "#5cc08a" }
             }
         };
 
@@ -1590,7 +1712,7 @@
         });
 
         /* ─── ACTIVE NAV on scroll ─── */
-        const sectionIds = ["about", "education", "experience", "skills", "projects", "contact"];
+        const sectionIds = ["about", "education", "experience", "certifications", "skills", "projects", "contact"];
         const navLinks = document.querySelectorAll(".nav-links a");
         const mobileLinks = document.querySelectorAll(".nav-mobile-menu a");
 
@@ -1614,9 +1736,12 @@
         }, { passive: true });
 
         /* ─── RENDER ─── */
-        document.getElementById("profile-pic").src = data.profilePicture;
+        const profileImg = document.getElementById("profile-pic");
+        profileImg.onerror = () => { profileImg.style.display = "none"; };
+        profileImg.src = data.profilePicture;
         document.getElementById("bio").textContent = data.about;
         document.getElementById("avail-text").textContent = data.availability;
+        document.getElementById("footer-year").textContent = new Date().getFullYear();
         document.getElementById("stat-projects").textContent = data.projects.length;
         document.getElementById("project-count").textContent = `${data.projects.length} projects found`;
 
@@ -1685,7 +1810,7 @@
         });
 
         /* Filter bar — trimmed to most useful tags */
-        const featuredTags = ["Embedded", "IoT", "Web", "Raspberry Pi", "Machine Learning", "Security", "AI", "Java", "Python"];
+        const featuredTags = ["Embedded", "IoT", "RTOS", "Web", "Raspberry Pi", "AI", "Machine Learning", "Security", "C", "Java", "Python"];
         const allTags = [...new Set(data.projects.flatMap(p => p.tags))].sort();
         const filterBar = document.getElementById("filter-bar");
         function makeFilterBtn(label, value) {
@@ -1696,9 +1821,8 @@
             filterBar.appendChild(btn);
         }
         makeFilterBtn("All", "all");
-        // Show featured tags first, then the rest
+        // Only the featured tags get a filter button, to keep the bar to one or two rows
         featuredTags.forEach(t => { if (allTags.includes(t)) makeFilterBtn(t, t); });
-        allTags.forEach(t => { if (!featuredTags.includes(t)) makeFilterBtn(t, t); });
 
         filterBar.addEventListener("click", e => {
             const btn = e.target.closest(".filter-btn");
@@ -1732,6 +1856,10 @@
           <div class="card-overlay"></div>
         </div>
         <div class="card-body">
+          <div class="card-meta">
+            <span class="card-year">${p.year || ""}</span>
+            ${p.isNew ? '<span class="card-new">New</span>' : ''}
+          </div>
           <h3>${p.name}</h3>
           <p>${p.description}</p>
           <div class="card-tags">${tagsHtml}</div>
